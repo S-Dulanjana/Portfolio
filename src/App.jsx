@@ -1,0 +1,273 @@
+import React, { useState } from 'react';
+import { motion } from 'framer-motion';
+import {
+  FiGithub,
+  FiLinkedin,
+  FiMail,
+  FiDownload,
+  FiPhone,
+  FiSend,
+  FiSun,
+  FiMoon,
+} from 'react-icons/fi';
+import { AiOutlinePlayCircle } from 'react-icons/ai';
+
+export default function SahanPortfolio() {
+  const [theme, setTheme] = useState('dark');
+  const [activeProject, setActiveProject] = useState(null);
+
+  const projects = [
+    {
+      id: 1,
+      title: 'StudyBuddy — Learning App',
+      desc: 'A microlearning app built with Flutter; spaced repetition + quizzes.',
+      tech: ['Flutter', 'Dart', 'Firebase'],
+      img: '/assets/project-1.jpg',
+      play: '#',
+      github: '#',
+    },
+    {
+      id: 2,
+      title: 'TaskFlow — Productivity',
+      desc: 'Task planner with reminders and analytics.',
+      tech: ['Flutter', 'Provider', 'SQLite'],
+      img: '/assets/project-2.jpg',
+      play: '#',
+      github: '#',
+    },
+    {
+      id: 3,
+      title: 'QuickScan — Utility App',
+      desc: 'Document scanner with OCR and export options.',
+      tech: ['Flutter', 'Dart', 'Tesseract'],
+      img: '/assets/project-3.jpg',
+      play: '#',
+      github: '#',
+    },
+  ];
+
+  const skills = [
+    'Flutter',
+    'Dart',
+    'Figma',
+    'UI/UX',
+    'HTML',
+    'CSS',
+    'Git',
+    'Firebase',
+  ];
+
+  return (
+    <div className={theme === 'dark' ? 'min-h-screen bg-gray-900 text-gray-100' : 'min-h-screen bg-white text-gray-900'}>
+      <div className="max-w-6xl mx-auto px-6 py-8">
+        {/* Top bar */}
+        <header className="flex items-center justify-between py-4">
+          <div className="flex items-center gap-3">
+            <div className="w-10 h-10 rounded-full bg-gradient-to-br from-cyan-400 to-violet-500 shadow-lg flex items-center justify-center text-black font-bold">SD</div>
+            <div>
+              <div className="text-sm font-medium">Sahan Dulanjana</div>
+              <div className="text-xs opacity-70">Flutter Developer • UI/UX Designer</div>
+            </div>
+          </div>
+
+          <div className="flex items-center gap-3">
+            <button
+              aria-label="toggle-theme"
+              onClick={() => setTheme(theme === 'dark' ? 'light' : 'dark')}
+              className="p-2 rounded-lg backdrop-blur-md bg-white/5 hover:bg-white/10"
+            >
+              {theme === 'dark' ? <FiSun size={18} /> : <FiMoon size={18} />}
+            </button>
+
+            <a href="/assets/Sahan_Dulanjana_CV.pdf" download className="flex items-center gap-2 px-3 py-2 rounded-lg bg-gradient-to-r from-cyan-400 to-violet-500 text-black font-semibold">
+              <FiDownload /> Download CV
+            </a>
+          </div>
+        </header>
+
+        {/* Hero */}
+        <section className="grid lg:grid-cols-2 gap-8 items-center py-12">
+          <motion.div initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.6 }}>
+            <div className="space-y-4">
+              <h1 className="text-3xl sm:text-4xl font-extrabold leading-tight">
+                <span className="inline-block mr-2">👋</span>
+                Hi, I’m <span className="bg-clip-text text-transparent bg-gradient-to-r from-cyan-300 to-violet-400">Sahan Dulanjana</span>
+                <span className="block text-lg font-medium mt-2">Flutter Developer & UI/UX Designer & ICT Student</span>
+              </h1>
+
+              <p className="text-gray-300 max-w-xl">Turning ideas into smooth, functional apps that users love. I build responsive mobile apps with attention to design, performance, and delightful UX.</p>
+
+              <div className="flex flex-wrap gap-3 mt-4">
+                <a href="#projects" className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-white/6 hover:bg-white/10">View My Projects</a>
+                <a href="/assets/Sahan_Dulanjana_CV.pdf" download className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-gradient-to-r from-cyan-400 to-violet-500 text-black">Download CV</a>
+              </div>
+
+              <div className="mt-6 flex gap-3 items-center">
+                <a aria-label="github" href="#" className="p-3 rounded-lg bg-white/3 hover:bg-white/6"><FiGithub /></a>
+                <a aria-label="linkedin" href="#" className="p-3 rounded-lg bg-white/3 hover:bg-white/6"><FiLinkedin /></a>
+                <a aria-label="email" href="mailto:example@example.com" className="p-3 rounded-lg bg-white/3 hover:bg-white/6"><FiMail /></a>
+              </div>
+
+            </div>
+          </motion.div>
+
+          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }} className="flex justify-center lg:justify-end">
+            <div className="w-full max-w-md p-6 rounded-2xl bg-white/5 backdrop-blur-md border border-white/5 shadow-2xl">
+              <img src="/assets/profile.jpg" alt="Sahan Dulanjana" className="w-40 h-40 object-cover rounded-xl mx-auto shadow-lg" />
+              <div className="mt-4 text-center">
+                <div className="font-semibold">Sahan Dulanjana</div>
+                <div className="text-sm opacity-70">3rd-year ICT Honours Student • Faculty of Technology, UoSJ</div>
+              </div>
+            </div>
+          </motion.div>
+        </section>
+
+        {/* About & Highlights */}
+        <section className="grid md:grid-cols-3 gap-6 py-8 items-start">
+          <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.05 }} className="md:col-span-2 p-6 rounded-xl bg-white/3 border border-white/5">
+            <h2 className="text-xl font-semibold mb-3">About Me</h2>
+            <p className="text-gray-300">I am an ICT undergraduate at the Faculty of Technology, University of Sri Jayewardenepura. Motivated and passionate Flutter Developer with a strong interest in mobile app development, UI/UX design, and modern digital experiences. Skilled in using Flutter and Dart to build responsive, visually appealing, and user-friendly mobile applications.</p>
+
+            <div className="mt-6 grid sm:grid-cols-2 gap-3">
+              <div className="p-4 rounded-lg bg-white/5">
+                <div className="font-semibold">🎓 Education</div>
+                <div className="text-sm opacity-70">3rd-year ICT Honours Student</div>
+              </div>
+
+              <div className="p-4 rounded-lg bg-white/5">
+                <div className="font-semibold">⚙️ Current Focus</div>
+                <div className="text-sm opacity-70">Flutter, UI/UX, Mobile Accessibility</div>
+              </div>
+            </div>
+          </motion.div>
+
+          <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }} className="p-6 rounded-xl bg-white/3 border border-white/5">
+            <h3 className="text-lg font-semibold mb-3">Quick Stats</h3>
+            <ul className="space-y-3 text-sm text-gray-300">
+              <li>📚 3rd-year ICT Honours — University of Sri Jayewardenepura</li>
+              <li>💻 Flutter Developer (Freelance / Personal Projects) — 2023–Present</li>
+              <li>🏆 Projects shipped: 5+ (personal, freelance, university)</li>
+            </ul>
+          </motion.div>
+        </section>
+
+        {/* Skills */}
+        <section className="py-8">
+          <h2 className="text-xl font-semibold mb-4">Technical Skills</h2>
+          <motion.div className="flex flex-wrap gap-3">
+            {skills.map((s) => (
+              <motion.span key={s} whileHover={{ scale: 1.04 }} className="px-3 py-2 rounded-full bg-white/5 border border-white/5 text-sm">{s}</motion.span>
+            ))}
+          </motion.div>
+        </section>
+
+        {/* Projects */}
+        <section id="projects" className="py-8">
+          <div className="flex items-center justify-between">
+            <h2 className="text-xl font-semibold">Projects</h2>
+            <div className="text-sm opacity-60">Categories: Productivity • Utility • Learning</div>
+          </div>
+
+          <motion.div className="mt-6 grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            {projects.map((p) => (
+              <motion.article key={p.id} whileHover={{ y: -6 }} className="rounded-xl bg-white/4 p-4 border border-white/5 shadow-lg">
+                <img src={p.img} alt={p.title} className="w-full h-40 object-cover rounded-md" />
+                <div className="mt-3">
+                  <h3 className="font-semibold">{p.title}</h3>
+                  <p className="text-sm text-gray-300 mt-2">{p.desc}</p>
+
+                  <div className="mt-3 flex items-center justify-between">
+                    <div className="flex gap-2 text-xs opacity-80">
+                      {p.tech.map((t) => (
+                        <span key={t} className="px-2 py-1 rounded bg-white/5">{t}</span>
+                      ))}
+                    </div>
+
+                    <div className="flex gap-2">
+                      <a href={p.play} className="px-3 py-1 rounded bg-white/6 text-sm inline-flex items-center gap-2"><AiOutlinePlayCircle /> Play</a>
+                      <button onClick={() => setActiveProject(p)} className="px-3 py-1 rounded bg-gradient-to-r from-cyan-400 to-violet-500 text-black text-sm">Details</button>
+                    </div>
+                  </div>
+                </div>
+              </motion.article>
+            ))}
+          </motion.div>
+        </section>
+
+        {/* Project Modal */}
+        {activeProject && (
+          <div className="fixed inset-0 z-50 flex items-center justify-center">
+            <div className="absolute inset-0 bg-black/60" onClick={() => setActiveProject(null)} />
+            <motion.div initial={{ scale: 0.9, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} className="relative z-10 w-full max-w-3xl p-6 rounded-2xl bg-white/6 border border-white/5">
+              <div className="flex items-start gap-4">
+                <img src={activeProject.img} alt="" className="w-40 h-40 object-cover rounded-md" />
+                <div>
+                  <h3 className="text-xl font-semibold">{activeProject.title}</h3>
+                  <p className="text-gray-300 mt-2">{activeProject.desc}</p>
+
+                  <div className="mt-4 flex gap-3">
+                    <a href={activeProject.play} className="px-4 py-2 rounded bg-white/5">View on Play Store</a>
+                    <a href={activeProject.github} className="px-4 py-2 rounded bg-white/5">GitHub Repo</a>
+                  </div>
+                </div>
+              </div>
+
+              <button onClick={() => setActiveProject(null)} className="absolute top-4 right-4 p-2 rounded-md bg-white/4">Close</button>
+            </motion.div>
+          </div>
+        )}
+
+        {/* Timeline */}
+        <section className="py-12">
+          <h2 className="text-xl font-semibold mb-6">Education & Experience</h2>
+          <div className="space-y-6">
+            <motion.div initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} className="p-4 rounded-lg bg-white/4 border border-white/5">
+              <div className="font-semibold">Bachelor of ICT (Honours)</div>
+              <div className="text-sm opacity-70">University of Sri Jayewardenepura — 2022–Present</div>
+            </motion.div>
+
+            <motion.div initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} className="p-4 rounded-lg bg-white/4 border border-white/5">
+              <div className="font-semibold">Flutter Developer — Freelance / Personal Projects</div>
+              <div className="text-sm opacity-70">2023–Present</div>
+            </motion.div>
+          </div>
+        </section>
+
+        {/* Contact */}
+        <section className="py-12">
+          <div className="rounded-xl p-6 bg-white/4 border border-white/5">
+            <h2 className="text-xl font-semibold">Let’s Build Something Amazing Together</h2>
+            <p className="text-gray-300 mt-2">Have a project or internship opportunity? I’d love to hear from you.</p>
+
+            <form className="mt-6 grid grid-cols-1 md:grid-cols-2 gap-4" onSubmit={(e) => { e.preventDefault(); alert('Thanks! I will get back to you soon.'); }}>
+              <input required name="name" placeholder="Your name" className="px-4 py-3 rounded-lg bg-white/5 border border-white/5" />
+              <input required name="email" type="email" placeholder="Your email" className="px-4 py-3 rounded-lg bg-white/5 border border-white/5" />
+              <textarea required name="message" placeholder="Message" className="md:col-span-2 px-4 py-3 rounded-lg bg-white/5 border border-white/5 h-32" />
+              <button type="submit" className="md:col-span-2 inline-flex items-center gap-2 justify-center px-6 py-3 rounded-lg bg-gradient-to-r from-cyan-400 to-violet-500 text-black"><FiSend /> Send Message</button>
+            </form>
+
+            <div className="mt-4 flex gap-3">
+              <a href="#" aria-label="linkedin" className="p-3 rounded-lg bg-white/3"><FiLinkedin /></a>
+              <a href="#" aria-label="github" className="p-3 rounded-lg bg-white/3"><FiGithub /></a>
+              <a href="mailto:example@example.com" aria-label="email" className="p-3 rounded-lg bg-white/3"><FiMail /></a>
+            </div>
+          </div>
+        </section>
+
+        {/* Footer */}
+        <footer className="py-8 text-center">
+          <div className="max-w-2xl mx-auto">
+            <div className="border-t border-white/5 pt-6">
+              <div>Copyright © 2025 Sahan Dulanjana</div>
+              <div className="text-sm opacity-70">Designed & Built with 💙 using Flutter</div>
+            </div>
+          </div>
+        </footer>
+
+      </div>
+
+      {/* Floating Contact Button */}
+      <a href="#" className="fixed bottom-6 right-6 p-4 rounded-full shadow-lg bg-gradient-to-r from-cyan-400 to-violet-500 text-black">Contact</a>
+    </div>
+  );
+}
