@@ -160,15 +160,64 @@ export default function SahanPortfolio() {
           </motion.div>
         </section>
 
-        {/* Skills */}
-        <section className="py-8">
-          <h2 className="text-xl font-semibold mb-4">Technical Skills</h2>
-          <motion.div className="flex flex-wrap gap-3">
-            {skills.map((s) => (
-              <motion.span key={s} whileHover={{ scale: 1.04 }} className="px-3 py-2 rounded-full bg-white/5 border border-white/5 text-sm">{s}</motion.span>
-            ))}
-          </motion.div>
-        </section>
+ <section className="py-12">
+  <h2 className="text-xl font-semibold mb-6 text-center">Technical Skills</h2>
+
+  <motion.div
+    className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-6"
+    initial={{ opacity: 0 }}
+    animate={{ opacity: 1 }}
+    transition={{ duration: 0.6 }}
+  >
+    {skills.map((skill, index) => {
+      // Define different gradients for each skill
+      const gradients = [
+        'from-cyan-400 to-violet-500',
+        'from-green-400 to-blue-500',
+        'from-pink-400 to-purple-500',
+        'from-yellow-400 to-orange-500',
+        'from-red-400 to-pink-500',
+        'from-indigo-400 to-blue-500',
+        'from-teal-400 to-cyan-500',
+        'from-purple-400 to-pink-500',
+      ];
+      const gradient = gradients[index % gradients.length];
+
+      return (
+        <motion.div
+          key={skill}
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: index * 0.05 }}
+          whileHover={{ scale: 1.06, y: -6 }}
+          className={`group relative p-5 rounded-2xl
+          bg-gradient-to-br from-white/10 to-white/5
+          border border-white/10
+          backdrop-blur-xl
+          shadow-lg hover:shadow-2xl
+          transition-all duration-300`}
+        >
+          {/* Glow Effect */}
+          <div className="absolute inset-0 rounded-2xl opacity-0 group-hover:opacity-100 transition
+          bg-gradient-to-r from-cyan-400/20 to-violet-500/20 blur-xl"></div>
+
+          {/* Content */}
+          <div className="relative z-10 flex flex-col items-center text-center">
+            <div className={`mb-3 w-12 h-12 flex items-center justify-center rounded-xl
+            bg-gradient-to-r ${gradient} text-black font-bold shadow-lg`}>
+              {skill.charAt(0)}
+            </div>
+
+            <span className="font-medium text-sm tracking-wide">
+              {skill}
+            </span>
+          </div>
+        </motion.div>
+      );
+    })}
+  </motion.div>
+</section>
+
 
         {/* Projects */}
         <section id="projects" className="py-8">
@@ -280,8 +329,6 @@ export default function SahanPortfolio() {
 
       </div>
 
-      {/* Floating Contact Button */}
-      <a href="#" className="fixed bottom-6 right-6 p-4 rounded-full shadow-lg bg-gradient-to-r from-cyan-400 to-violet-500 text-black">Contact</a>
     </div>
   );
 }
