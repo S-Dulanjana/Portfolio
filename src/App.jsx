@@ -23,8 +23,7 @@ export default function SahanPortfolio() {
       desc: 'Developed a mobile travel guide application using Flutter and Dart to showcase Sri Lanka’s top destinations, cultural heritage, and transport options. The app helps users explore tourist attractions and plan journeys conveniently.',
       tech: ['Flutter', 'Dart'],
       img: '/assets/project-1.png',
-      play: '#',
-      github: '#',
+      github: 'https://github.com/S-Dulanjana/awesome-places',
     },
     {
       id: 2,
@@ -32,8 +31,7 @@ export default function SahanPortfolio() {
       desc: 'Developed a simple and user-friendly workout planner app using Flutter and Dart, featuring categorized exercises, basic tracking, and smooth navigation. Focused on clean UI/UX design and improving my practical Flutter development skills.',
       tech: ['Flutter', 'Dart'],
       img: '/assets/project-2.png',
-      play: '#',
-      github: '#',
+      github: 'https://github.com/S-Dulanjana/Workout-Planner',
     },
     {
       id: 3,
@@ -41,8 +39,7 @@ export default function SahanPortfolio() {
       desc: 'Designed a modern and user-friendly internship finder app using Figma, enabling students and job seekers to search, explore, and apply for internships easily. The app includes internship search filters, application tracking, and profile management, with a strong focus on clean UI/UX and usability.',
       tech: ['Figma'],
       img: '/assets/project-3.png',
-      play: '#',
-      github: '#',
+      Figma: 'https://www.figma.com/design/u3tst3NMfRDjPfge8SfTVW/Untitled?node-id=0-1&p=f&t=BRQj2idpWDBlqquj-0',
     },
     {
       id: 4,
@@ -50,8 +47,7 @@ export default function SahanPortfolio() {
       desc: 'Developed a cross-platform mobile application to connect users with service providers. Designed the complete UI/UX in Figma and implemented the frontend using Flutter and Dart.',
       tech: ['Flutter', 'Dart','Figma'],
       img: '/assets/project-4.png',
-      play: '#',
-      github: '#',
+      github: 'https://github.com/S-Dulanjana/ServiceLink',
     },
   ];
 
@@ -223,7 +219,6 @@ export default function SahanPortfolio() {
         <section id="projects" className="py-8">
           <div className="flex items-center justify-between">
             <h2 className="text-xl font-semibold">Projects</h2>
-            <div className="text-sm opacity-60">Categories: Productivity • Utility • Learning</div>
           </div>
 
           <motion.div className="mt-6 grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
