@@ -237,7 +237,6 @@ export default function SahanPortfolio() {
                     </div>
 
                     <div className="flex gap-2">
-                      <a href={p.play} className="px-3 py-1 rounded bg-white/6 text-sm inline-flex items-center gap-2"><AiOutlinePlayCircle /> Play</a>
                       <button onClick={() => setActiveProject(p)} className="px-3 py-1 rounded bg-gradient-to-r from-cyan-400 to-violet-500 text-black text-sm">Details</button>
                     </div>
                   </div>
@@ -259,7 +258,6 @@ export default function SahanPortfolio() {
                   <p className="text-gray-300 mt-2">{activeProject.desc}</p>
 
                   <div className="mt-4 flex gap-3">
-                    <a href={activeProject.play} className="px-4 py-2 rounded bg-white/5">View on Play Store</a>
                     <a href={activeProject.github} className="px-4 py-2 rounded bg-white/5">GitHub Repo</a>
                   </div>
                 </div>
@@ -271,25 +269,106 @@ export default function SahanPortfolio() {
         )}
 
         {/* Timeline */}
-        <section className="py-12">
-          <h2 className="text-xl font-semibold mb-6">Education & Experience</h2>
-          <div className="space-y-6">
-            <motion.div initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} className="p-4 rounded-lg bg-white/4 border border-white/5">
-              <div className="font-semibold">Bachelor of ICT (Honours)</div>
-              <div className="text-sm opacity-70">University of Sri Jayewardenepura — 2022–Present</div>
-            </motion.div>
+<section className="py-14">
+  <h2 className="text-xl font-semibold mb-10 text-center">
+    Education & Experience
+  </h2>
 
-            <motion.div initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} className="p-4 rounded-lg bg-white/4 border border-white/5">
-              <div className="font-semibold">Flutter Developer —  Personal & Group Projects</div>
-              <div className="text-sm opacity-70">2025–Present</div>
-            </motion.div>
+  <div className="relative max-w-3xl mx-auto">
+    {/* Vertical Line */}
+    <div className="absolute left-4 top-0 h-full w-[2px] bg-gradient-to-b from-cyan-400/60 to-violet-500/60"></div>
 
-            <motion.div initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} className="p-4 rounded-lg bg-white/4 border border-white/5">
-              <div className="font-semibold">UI/UX Designer —  Personal & Group Projects</div>
-              <div className="text-sm opacity-70">2025–Present</div>
-            </motion.div>
+    <div className="space-y-10">
+      {/* Item 1 */}
+      <motion.div
+        initial={{ opacity: 0, x: -30 }}
+        whileInView={{ opacity: 1, x: 0 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.5 }}
+        className="relative pl-12"
+      >
+        {/* Dot */}
+        <div className="absolute left-0 top-2 w-8 h-8 rounded-full
+        bg-gradient-to-r from-cyan-400 to-blue-500
+        shadow-lg flex items-center justify-center text-black font-bold">
+          🎓
+        </div>
+
+        {/* Card */}
+        <div className="p-5 rounded-xl bg-white/5 border border-white/10 backdrop-blur-lg shadow-lg">
+          <div className="font-semibold text-base">
+            Bachelor of ICT (Honours)
           </div>
-        </section>
+          <div className="text-sm opacity-70 mt-1">
+            University of Sri Jayewardenepura
+          </div>
+          <div className="text-xs opacity-60 mt-1">
+            2022 – Present
+          </div>
+        </div>
+      </motion.div>
+
+      {/* Item 2 */}
+      <motion.div
+        initial={{ opacity: 0, x: -30 }}
+        whileInView={{ opacity: 1, x: 0 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.5, delay: 0.1 }}
+        className="relative pl-12"
+      >
+        {/* Dot */}
+        <div className="absolute left-0 top-2 w-8 h-8 rounded-full
+        bg-gradient-to-r from-violet-400 to-purple-500
+        shadow-lg flex items-center justify-center text-black font-bold">
+          💻
+        </div>
+
+        {/* Card */}
+        <div className="p-5 rounded-xl bg-white/5 border border-white/10 backdrop-blur-lg shadow-lg">
+          <div className="font-semibold text-base">
+            Flutter Developer
+          </div>
+          <div className="text-sm opacity-70 mt-1">
+            Personal & Group Projects
+          </div>
+          <div className="text-xs opacity-60 mt-1">
+            2025 – Present
+          </div>
+        </div>
+      </motion.div>
+
+      {/* Item 3 */}
+      <motion.div
+        initial={{ opacity: 0, x: -30 }}
+        whileInView={{ opacity: 1, x: 0 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.5, delay: 0.2 }}
+        className="relative pl-12"
+      >
+        {/* Dot */}
+        <div className="absolute left-0 top-2 w-8 h-8 rounded-full
+        bg-gradient-to-r from-pink-400 to-rose-500
+        shadow-lg flex items-center justify-center text-black font-bold">
+          🎨
+        </div>
+
+        {/* Card */}
+        <div className="p-5 rounded-xl bg-white/5 border border-white/10 backdrop-blur-lg shadow-lg">
+          <div className="font-semibold text-base">
+            UI/UX Designer
+          </div>
+          <div className="text-sm opacity-70 mt-1">
+            Personal & Group Projects
+          </div>
+          <div className="text-xs opacity-60 mt-1">
+            2025 – Present
+          </div>
+        </div>
+      </motion.div>
+    </div>
+  </div>
+</section>
+
 
         {/* Contact */}
         <section className="py-12">
