@@ -396,7 +396,7 @@ export default function SahanPortfolio() {
           <div className="max-w-2xl mx-auto">
             <div className="border-t border-white/5 pt-6">
               <div>Copyright © 2025 Sahan Dulanjana</div>
-              <div className="text-sm opacity-70">Designed & Built with 💙 using Flutter</div>
+              <div className="text-sm opacity-70">Designed & Built with 💙 using React, Tailwind CSS & Framer Motion</div>
             </div>
           </div>
         </footer>
