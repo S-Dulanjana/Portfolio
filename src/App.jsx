@@ -214,59 +214,165 @@ export default function SahanPortfolio() {
   </motion.div>
 </section>
 
+{/* Projects */}
+<section id="projects" className="py-14">
+  <div className="flex items-center justify-between mb-6">
+    <h2 className="text-xl font-semibold">Projects</h2>
+  </div>
 
-        {/* Projects */}
-        <section id="projects" className="py-8">
-          <div className="flex items-center justify-between">
-            <h2 className="text-xl font-semibold">Projects</h2>
-          </div>
+  <motion.div
+    className="mt-6 grid sm:grid-cols-2 lg:grid-cols-3 gap-8"
+    initial="hidden"
+    whileInView="visible"
+    viewport={{ once: true }}
+    variants={{
+      hidden: { opacity: 0 },
+      visible: {
+        opacity: 1,
+        transition: { staggerChildren: 0.1 },
+      },
+    }}
+  >
+    {projects.map((p) => (
+      <motion.article
+        key={p.id}
+        variants={{
+          hidden: { opacity: 0, y: 40 },
+          visible: { opacity: 1, y: 0 },
+        }}
+        transition={{ duration: 0.5, ease: "easeOut" }}
+        whileHover={{ y: -10, scale: 1.02 }}
+        className="group rounded-2xl overflow-hidden
+        bg-white/5 border border-white/10
+        backdrop-blur-xl shadow-xl hover:shadow-2xl
+        transition-all"
+      >
+        {/* Image */}
+        <div className="relative overflow-hidden">
+          <img
+            src={p.img}
+            alt={p.title}
+            className="w-full h-44 object-cover
+            transition-transform duration-500
+            group-hover:scale-110"
+          />
+          <div className="absolute inset-0 bg-gradient-to-t
+          from-black/70 via-black/20 to-transparent opacity-0
+          group-hover:opacity-100 transition" />
+        </div>
 
-          <motion.div className="mt-6 grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {projects.map((p) => (
-              <motion.article key={p.id} whileHover={{ y: -6 }} className="rounded-xl bg-white/4 p-4 border border-white/5 shadow-lg">
-                <img src={p.img} alt={p.title} className="w-full h-40 object-cover rounded-md" />
-                <div className="mt-3">
-                  <h3 className="font-semibold">{p.title}</h3>
-                  <p className="text-sm text-gray-300 mt-2">{p.desc}</p>
+        {/* Content */}
+        <div className="p-5">
+          <h3 className="font-semibold text-base">
+            {p.title}
+          </h3>
 
-                  <div className="mt-3 flex items-center justify-between">
-                    <div className="flex gap-2 text-xs opacity-80">
-                      {p.tech.map((t) => (
-                        <span key={t} className="px-2 py-1 rounded bg-white/5">{t}</span>
-                      ))}
-                    </div>
+          <p className="text-sm text-gray-300 mt-2 line-clamp-3">
+            {p.desc}
+          </p>
 
-                    <div className="flex gap-2">
-                      <button onClick={() => setActiveProject(p)} className="px-3 py-1 rounded bg-gradient-to-r from-cyan-400 to-violet-500 text-black text-sm">Details</button>
-                    </div>
-                  </div>
-                </div>
-              </motion.article>
+          {/* Tech */}
+          <div className="mt-4 flex flex-wrap gap-2">
+            {p.tech.map((t) => (
+              <span
+                key={t}
+                className="px-3 py-1 rounded-full text-xs
+                bg-white/5 border border-white/10"
+              >
+                {t}
+              </span>
             ))}
-          </motion.div>
-        </section>
-
-        {/* Project Modal */}
-        {activeProject && (
-          <div className="fixed inset-0 z-50 flex items-center justify-center">
-            <div className="absolute inset-0 bg-black/60" onClick={() => setActiveProject(null)} />
-            <motion.div initial={{ scale: 0.9, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} className="relative z-10 w-full max-w-3xl p-6 rounded-2xl bg-white/6 border border-white/5">
-              <div className="flex items-start gap-4">
-                <img src={activeProject.img} alt="" className="w-40 h-40 object-cover rounded-md" />
-                <div>
-                  <h3 className="text-xl font-semibold">{activeProject.title}</h3>
-                  <p className="text-gray-300 mt-2">{activeProject.desc}</p>
-
-                  <div className="mt-4 flex gap-3">
-                    <a href={activeProject.github} className="px-4 py-2 rounded bg-white/5">GitHub Repo</a>
-                  </div>
-                </div>
-              </div>
-
-              <button onClick={() => setActiveProject(null)} className="absolute top-4 right-4 p-2 rounded-md bg-white/4">Close</button>
-            </motion.div>
           </div>
-        )}
+
+          {/* Button */}
+          <div className="mt-5 flex justify-end">
+            <button
+              onClick={() => setActiveProject(p)}
+              className="px-4 py-2 rounded-lg text-sm font-medium
+              bg-gradient-to-r from-cyan-400 to-violet-500
+              text-black shadow-lg hover:scale-105 transition"
+            >
+              View Details
+            </button>
+          </div>
+        </div>
+      </motion.article>
+    ))}
+  </motion.div>
+</section>
+
+{/* Project Modal */}
+{activeProject && (
+  <div className="fixed inset-0 z-50 flex items-center justify-center px-4">
+    {/* Backdrop */}
+    <motion.div
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      transition={{ duration: 0.3 }}
+      className="absolute inset-0 bg-black/70 backdrop-blur-sm"
+      onClick={() => setActiveProject(null)}
+    />
+
+    {/* Modal */}
+    <motion.div
+      initial={{ opacity: 0, y: 60, scale: 0.95 }}
+      animate={{ opacity: 1, y: 0, scale: 1 }}
+      transition={{ duration: 0.4, ease: "easeOut" }}
+      className="relative z-10 w-full max-w-3xl
+      rounded-2xl overflow-hidden
+      bg-white/10 border border-white/10
+      backdrop-blur-xl shadow-2xl"
+    >
+      <img
+        src={activeProject.img}
+        alt={activeProject.title}
+        className="w-full h-56 object-cover"
+      />
+
+      <div className="p-6">
+        <h3 className="text-xl font-semibold">
+          {activeProject.title}
+        </h3>
+
+        <p className="text-gray-300 mt-3">
+          {activeProject.desc}
+        </p>
+
+        <div className="mt-5 flex flex-wrap gap-2">
+          {activeProject.tech.map((t) => (
+            <span
+              key={t}
+              className="px-3 py-1 rounded-full text-xs
+              bg-white/5 border border-white/10"
+            >
+              {t}
+            </span>
+          ))}
+        </div>
+
+        <div className="mt-6 flex justify-end gap-3">
+          <a
+            href={activeProject.github}
+            target="_blank"
+            rel="noreferrer"
+            className="px-4 py-2 rounded-lg bg-white/10 hover:bg-white/20 text-sm"
+          >
+            GitHub Repo
+          </a>
+
+          <button
+            onClick={() => setActiveProject(null)}
+            className="px-4 py-2 rounded-lg
+            bg-gradient-to-r from-cyan-400 to-violet-500
+            text-black text-sm"
+          >
+            Close
+          </button>
+        </div>
+      </div>
+    </motion.div>
+  </div>
+)}
 
         {/* Timeline */}
 <section className="py-14">
