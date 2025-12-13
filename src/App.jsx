@@ -39,7 +39,7 @@ export default function SahanPortfolio() {
       desc: 'Designed a modern and user-friendly internship finder app using Figma, enabling students and job seekers to search, explore, and apply for internships easily. The app includes internship search filters, application tracking, and profile management, with a strong focus on clean UI/UX and usability.',
       tech: ['Figma'],
       img: '/assets/project-3.png',
-      Figma: 'https://www.figma.com/design/u3tst3NMfRDjPfge8SfTVW/Untitled?node-id=0-1&p=f&t=BRQj2idpWDBlqquj-0',
+     github: 'https://www.figma.com/design/u3tst3NMfRDjPfge8SfTVW/Untitled?node-id=0-1&p=f&t=BRQj2idpWDBlqquj-0',
     },
     {
       id: 4,
@@ -151,7 +151,7 @@ export default function SahanPortfolio() {
             <ul className="space-y-3 text-sm text-gray-300">
               <li>📚 3rd-year BICT Honours — University of Sri Jayewardenepura</li>
               <li>💻 Flutter Developer — 2025–Present</li>
-              <li>🏆 UI/UX Designer</li>
+              <li>🏆 UI/UX Designer — 2025–Present</li>
             </ul>
           </motion.div>
         </section>
