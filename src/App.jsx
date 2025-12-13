@@ -112,9 +112,9 @@ export default function SahanPortfolio() {
               </div>
 
               <div className="mt-6 flex gap-3 items-center">
-                <a aria-label="github" href="#" className="p-3 rounded-lg bg-white/3 hover:bg-white/6"><FiGithub /></a>
-                <a aria-label="linkedin" href="#" className="p-3 rounded-lg bg-white/3 hover:bg-white/6"><FiLinkedin /></a>
-                <a aria-label="email" href="mailto:example@example.com" className="p-3 rounded-lg bg-white/3 hover:bg-white/6"><FiMail /></a>
+                <a aria-label="github" href="https://github.com/S-Dulanjana" className="p-3 rounded-lg bg-white/3 hover:bg-white/6"><FiGithub /></a>
+                <a aria-label="linkedin" href="https://www.linkedin.com/in/sahan-dulanjana-5ba65833b/" className="p-3 rounded-lg bg-white/3 hover:bg-white/6"><FiLinkedin /></a>
+                <a aria-label="email" href="herathsd89@gmail.com" className="p-3 rounded-lg bg-white/3 hover:bg-white/6"><FiMail /></a>
               </div>
 
             </div>
