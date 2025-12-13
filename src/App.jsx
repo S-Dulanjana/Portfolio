@@ -125,7 +125,7 @@ export default function SahanPortfolio() {
               <img src="/assets/profile.jpg" alt="Sahan Dulanjana" className="w-40 h-40 object-cover rounded-xl mx-auto shadow-lg" />
               <div className="mt-4 text-center">
                 <div className="font-semibold">Sahan Dulanjana</div>
-                <div className="text-sm opacity-70">3rd-year ICT Honours Student • Faculty of Technology, UoSJ</div>
+                <div className="text-sm opacity-70">3rd-year BICT Honours Student • Faculty of Technology, UoSJ</div>
               </div>
             </div>
           </motion.div>
@@ -135,12 +135,12 @@ export default function SahanPortfolio() {
         <section className="grid md:grid-cols-3 gap-6 py-8 items-start">
           <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.05 }} className="md:col-span-2 p-6 rounded-xl bg-white/3 border border-white/5">
             <h2 className="text-xl font-semibold mb-3">About Me</h2>
-            <p className="text-gray-300">I am an ICT undergraduate at the Faculty of Technology, University of Sri Jayewardenepura. Motivated and passionate Flutter Developer with a strong interest in mobile app development, UI/UX design, and modern digital experiences. Skilled in using Flutter and Dart to build responsive, visually appealing, and user-friendly mobile applications.</p>
+            <p className="text-gray-300">I am an BICT undergraduate at the Faculty of Technology, University of Sri Jayewardenepura. Motivated and passionate Flutter Developer with a strong interest in mobile app development, UI/UX design, and modern digital experiences. Skilled in using Flutter and Dart to build responsive, visually appealing, and user-friendly mobile applications.</p>
 
             <div className="mt-6 grid sm:grid-cols-2 gap-3">
               <div className="p-4 rounded-lg bg-white/5">
                 <div className="font-semibold">🎓 Education</div>
-                <div className="text-sm opacity-70">3rd-year ICT Honours Student</div>
+                <div className="text-sm opacity-70">3rd-year BICT Honours Student</div>
               </div>
 
               <div className="p-4 rounded-lg bg-white/5">
@@ -153,9 +153,9 @@ export default function SahanPortfolio() {
           <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }} className="p-6 rounded-xl bg-white/3 border border-white/5">
             <h3 className="text-lg font-semibold mb-3">Quick Stats</h3>
             <ul className="space-y-3 text-sm text-gray-300">
-              <li>📚 3rd-year ICT Honours — University of Sri Jayewardenepura</li>
-              <li>💻 Flutter Developer (Freelance / Personal Projects) — 2023–Present</li>
-              <li>🏆 Projects shipped: 5+ (personal, freelance, university)</li>
+              <li>📚 3rd-year BICT Honours — University of Sri Jayewardenepura</li>
+              <li>💻 Flutter Developer — 2025–Present</li>
+              <li>🏆 UI/UX Designer</li>
             </ul>
           </motion.div>
         </section>
@@ -236,8 +236,13 @@ export default function SahanPortfolio() {
             </motion.div>
 
             <motion.div initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} className="p-4 rounded-lg bg-white/4 border border-white/5">
-              <div className="font-semibold">Flutter Developer — Freelance / Personal Projects</div>
-              <div className="text-sm opacity-70">2023–Present</div>
+              <div className="font-semibold">Flutter Developer —  Personal & Group Projects</div>
+              <div className="text-sm opacity-70">2025–Present</div>
+            </motion.div>
+
+            <motion.div initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} className="p-4 rounded-lg bg-white/4 border border-white/5">
+              <div className="font-semibold">UI/UX Designer —  Personal & Group Projects</div>
+              <div className="text-sm opacity-70">2025–Present</div>
             </motion.div>
           </div>
         </section>
@@ -256,9 +261,9 @@ export default function SahanPortfolio() {
             </form>
 
             <div className="mt-4 flex gap-3">
-              <a href="#" aria-label="linkedin" className="p-3 rounded-lg bg-white/3"><FiLinkedin /></a>
-              <a href="#" aria-label="github" className="p-3 rounded-lg bg-white/3"><FiGithub /></a>
-              <a href="mailto:example@example.com" aria-label="email" className="p-3 rounded-lg bg-white/3"><FiMail /></a>
+              <a href="https://www.linkedin.com/in/sahan-dulanjana-5ba65833b/" aria-label="linkedin" className="p-3 rounded-lg bg-white/3"><FiLinkedin /></a>
+              <a href="https://github.com/S-Dulanjana" aria-label="github" className="p-3 rounded-lg bg-white/3"><FiGithub /></a>
+              <a href="herathsd89@gmail.com" aria-label="email" className="p-3 rounded-lg bg-white/3"><FiMail /></a>
             </div>
           </div>
         </section>
