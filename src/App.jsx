@@ -19,9 +19,11 @@ export default function SahanPortfolio() {
   const projects = [
     {
       id: 1,
-      title: 'StudyBuddy — Learning App',
-      desc: 'A microlearning app built with Flutter; spaced repetition + quizzes.',
-      tech: ['Flutter', 'Dart', 'Firebase'],
+      title: 'Travel Lanka – Discover the Beauty of Sri Lanka',
+      desc: 'Developed a mobile travel guide application using Flutter and Dart to showcase Sri\
+Lanka’s top destinations, cultural heritage, and transport options. The app helps users\
+explore tourist attractions and plan journeys conveniently.',
+      tech: ['Flutter', 'Dart'],
       img: '/assets/project-1.jpg',
       play: '#',
       github: '#',
