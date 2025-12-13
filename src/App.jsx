@@ -122,7 +122,7 @@ export default function SahanPortfolio() {
 
           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }} className="flex justify-center lg:justify-end">
             <div className="w-full max-w-md p-6 rounded-2xl bg-white/5 backdrop-blur-md border border-white/5 shadow-2xl">
-              <img src="/assets/profile.jpg" alt="Sahan Dulanjana" className="w-40 h-40 object-cover rounded-xl mx-auto shadow-lg" />
+              <img src="/assets/profile.jpg" alt="Sahan Dulanjana" className="w-65 h-65 object-cover rounded-xl mx-auto shadow-lg" />
               <div className="mt-4 text-center">
                 <div className="font-semibold">Sahan Dulanjana</div>
                 <div className="text-sm opacity-70">3rd-year BICT Honours Student • Faculty of Technology, UoSJ</div>
