@@ -52,15 +52,16 @@ export default function SahanPortfolio() {
   ];
 
   const skills = [
-    'Flutter',
-    'Dart',
-    'Figma',
-    'UI/UX',
-    'HTML',
-    'CSS',
-    'Git',
-    'Firebase',
-  ];
+  { name: 'Flutter', img: '/assets/Flutter.jpg' },
+  { name: 'Dart', img: '/assets/Dart.png' },
+  { name: 'Figma', img: '/assets/figma.png' },
+  { name: 'UI/UX', img: '/assets/UI_UX.png' },
+  { name: 'HTML', img: '/assets/Html.png' },
+  { name: 'CSS', img: '/assets/css.png' },
+  { name: 'Git', img: '/assets/Git.png' },
+  { name: 'Firebase', img: '/assets/Firebase.jpg' },
+];
+
 
   return (
     <div className={theme === 'dark' ? 'min-h-screen bg-gray-900 text-gray-100' : 'min-h-screen bg-white text-gray-900'}>
@@ -181,34 +182,36 @@ export default function SahanPortfolio() {
 
       return (
         <motion.div
-          key={skill}
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: index * 0.05 }}
-          whileHover={{ scale: 1.06, y: -6 }}
-          className={`group relative p-5 rounded-2xl
-          bg-gradient-to-br from-white/10 to-white/5
-          border border-white/10
-          backdrop-blur-xl
-          shadow-lg hover:shadow-2xl
-          transition-all duration-300`}
-        >
-          {/* Glow Effect */}
-          <div className="absolute inset-0 rounded-2xl opacity-0 group-hover:opacity-100 transition
-          bg-gradient-to-r from-cyan-400/20 to-violet-500/20 blur-xl"></div>
+  key={skill.name}
+  initial={{ opacity: 0, y: 20 }}
+  animate={{ opacity: 1, y: 0 }}
+  transition={{ delay: index * 0.05 }}
+  whileHover={{ scale: 1.06, y: -6 }}
+  className={`group relative p-5 rounded-2xl
+  bg-gradient-to-br from-white/10 to-white/5
+  border border-white/10
+  backdrop-blur-xl
+  shadow-lg hover:shadow-2xl
+  transition-all duration-300`}
+>
+  {/* Glow Effect */}
+  <div className="absolute inset-0 rounded-2xl opacity-0 group-hover:opacity-100 transition
+  bg-gradient-to-r from-cyan-400/20 to-violet-500/20 blur-xl"></div>
 
-          {/* Content */}
-          <div className="relative z-10 flex flex-col items-center text-center">
-            <div className={`mb-3 w-12 h-12 flex items-center justify-center rounded-xl
-            bg-gradient-to-r ${gradient} text-black font-bold shadow-lg`}>
-              {skill.charAt(0)}
-            </div>
+  {/* Content */}
+  <div className="relative z-10 flex flex-col items-center text-center">
+    <img
+      src={skill.img}
+      alt={skill.name}
+      className="w-12 h-12 object-contain mb-3"
+    />
 
-            <span className="font-medium text-sm tracking-wide">
-              {skill}
-            </span>
-          </div>
-        </motion.div>
+    <span className="font-medium text-sm tracking-wide">
+      {skill.name}
+    </span>
+  </div>
+</motion.div>
+
       );
     })}
   </motion.div>
